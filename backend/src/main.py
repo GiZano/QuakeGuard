@@ -150,8 +150,14 @@ async def lifespan(app: FastAPI):
         print(f"⚠️ Ingest group ensure skipped: {e}", flush=True)
 
     listener_task = asyncio.create_task(redis_alert_listener())
-    yield
-    listener_task.cancel()
+    try:
+        yield
+    finally:
+        listener_task.cancel()
+        try:
+            await listener_task
+        except asyncio.CancelledError:
+            pass
 
 # Initialize FastAPI
 app = FastAPI(title="QuakeGuard Backend", version="2.1.1", lifespan=lifespan)

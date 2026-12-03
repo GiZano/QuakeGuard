@@ -1,9 +1,9 @@
 import asyncio
 import os
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy import text
+
 from dotenv import load_dotenv
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 _ENV_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backend", ".env")
 load_dotenv(_ENV_PATH, override=False)
@@ -27,27 +27,29 @@ CITIES = [
 
 async def seed():
     engine = create_async_engine(DATABASE_URL)
-    async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    
-    async with async_session() as session:
+
+    async with AsyncSession(engine, expire_on_commit=False) as session:
         for city in CITIES:
             # Create a simple polygon (bounding box) around the city
             lat = city["lat"]
             lon = city["lon"]
             r = city["radius"]
-            
+
             # WKT Polygon: minLon minLat, maxLon minLat, maxLon maxLat, minLon maxLat, minLon minLat
-            polygon_wkt = f"POLYGON(({lon-r} {lat-r}, {lon+r} {lat-r}, {lon+r} {lat+r}, {lon-r} {lat+r}, {lon-r} {lat-r}))"
-            
+            polygon_wkt = (
+                f"POLYGON(({lon-r} {lat-r}, {lon+r} {lat-r}, "
+                f"{lon+r} {lat+r}, {lon-r} {lat+r}, {lon-r} {lat-r}))"
+            )
+
             # Insert or update
             query = text("""
-                INSERT INTO zones (city, geom) 
+                INSERT INTO zones (city, geom)
                 VALUES (:city, ST_GeomFromText(:wkt, 4326))
                 ON CONFLICT (city) DO UPDATE SET geom = EXCLUDED.geom
             """)
             await session.execute(query, {"city": city["name"], "wkt": polygon_wkt})
             print(f"✅ Seeded Zone: {city['name']}")
-        
+
         await session.commit()
     print("🌍 World Zones successfully seeded!")
 

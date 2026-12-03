@@ -24,8 +24,8 @@ function initQgVideoButtons() {
     var buttons = document.querySelectorAll('.qg-video-btn');
     buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            var videoId = btn.getAttribute('data-video-id');
-            var title = btn.getAttribute('data-video-title') || 'Video';
+            var videoId = btn.dataset.videoId;
+            var title = btn.dataset.videoTitle || 'Video';
             window.loadQgVideo(btn, videoId, title);
         });
     });
@@ -53,16 +53,6 @@ if (document.readyState === 'loading') {
 
     var STORE_KEY = 'quakeguard_demo_history';
 
-    // Magnitude proxy: M = log10(PGA_calib) + b, where PGA_calib = PGA / K_CALIBRATION
-    // (K_CALIBRATION = 1.6, B_OFFSET = 3.0) — reproduced as the docs describe.
-    var K_CALIBRATION = 1.6;
-    var B_OFFSET = 3.0;
-    var THRESHOLD = 4.5;
-
-    function magnitudeFromPga(pga) {
-        return Math.log10(pga / K_CALIBRATION) + B_OFFSET;
-    }
-
     var panel = document.getElementById('qg-demo');
     if (!panel) return;
 
@@ -77,7 +67,7 @@ if (document.readyState === 'loading') {
     var aiTitle = document.getElementById('ai-report-title');
     var aiBody = document.getElementById('ai-report-body');
 
-    var T = (window.QuakeGuardI18n && window.QuakeGuardI18n.t) || function (k) { return k; };
+    var T = (window.QuakeGuardI18n?.t) || function (k) { return k; };
 
     // Build zone selector (translated)
     window.QUAKEGUARD_ZONES.forEach(function (z) {
@@ -89,24 +79,25 @@ if (document.readyState === 'loading') {
     zoneSel.value = 1; // default: Italy - North
 
     function selectedZone() {
-        var id = parseInt(zoneSel.value, 10);
-        for (var i = 0; i < window.QUAKEGUARD_ZONES.length; i++) {
-            if (window.QUAKEGUARD_ZONES[i].id === id) return window.QUAKEGUARD_ZONES[i];
+        var id = Number.parseInt(zoneSel.value, 10);
+        for (const zone of window.QUAKEGUARD_ZONES) {
+            if (zone.id === id) return zone;
         }
         return window.QUAKEGUARD_ZONES[0];
     }
 
     function updateMagnitude() {
-        if (magRead) magRead.textContent = parseFloat(magSlider.value).toFixed(1);
-        magSlider.setAttribute('aria-valuetext', 'Magnitude ' + parseFloat(magSlider.value).toFixed(1));
+        if (magRead) magRead.textContent = Number.parseFloat(magSlider.value).toFixed(1);
+        magSlider.setAttribute('aria-valuetext', 'Magnitude ' + Number.parseFloat(magSlider.value).toFixed(1));
     }
     magSlider.addEventListener('input', updateMagnitude);
     updateMagnitude();
 
     function nowStamp() {
         var d = new Date();
-        function p(n) { return (n < 10 ? '0' : '') + n; }
-        return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+        return String(d.getHours()).padStart(2, '0') + ':' +
+            String(d.getMinutes()).padStart(2, '0') + ':' +
+            String(d.getSeconds()).padStart(2, '0');
     }
 
     function log(html, cls) {
@@ -127,8 +118,9 @@ if (document.readyState === 'loading') {
         toast.textContent = text;
         toast.style.display = 'block';
         toast.style.animation = 'none';
-        void toast.offsetWidth;
-        toast.style.animation = 'toastIn 0.3s ease';
+        window.requestAnimationFrame(function () {
+            toast.style.animation = 'toastIn 0.3s ease';
+        });
         window.clearTimeout(showToast._t);
         showToast._t = window.setTimeout(function () { toast.style.display = 'none'; }, 2600);
     }
@@ -212,7 +204,7 @@ if (document.readyState === 'loading') {
 
     triggerBtn.addEventListener('click', function () {
         var zone = selectedZone();
-        var mag = parseFloat(magSlider.value);
+        var mag = Number.parseFloat(magSlider.value);
         var message = msgInput.value.trim() || T('demo_msg_ph');
 
         // Harmless edge: vibrate the device if the browser supports it.

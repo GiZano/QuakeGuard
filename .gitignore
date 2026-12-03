@@ -70,3 +70,8 @@ firmware/tools/detect_cli
 # Hollywood Simulator
 # ------------------------------------------
 scripts/fleet.json
+
+# ------------------------------------------
+# Generated code-graph artifacts
+# ------------------------------------------
+graphify-out/

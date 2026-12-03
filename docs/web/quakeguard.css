@@ -347,3 +347,36 @@ button.btn-qg-ghost:focus {
 /* ---------- EN/IT language toggle ---------- */
 .lang-toggle { position: fixed; right: 34px; bottom: 40px; z-index: 2100; min-width: 68px; height: 38px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--qg-cyan); color: var(--qg-cyan); background: rgba(2,16,31,0.9); font-family: var(--qg-head); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; backdrop-filter: blur(8px); transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
 .lang-toggle:hover, .lang-toggle:focus-visible { background: var(--qg-cyan); color: #021528; box-shadow: 0 8px 24px rgba(0,245,255,0.35); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-toggle,
+    .lang-toggle:hover,
+    .lang-toggle:focus-visible { transition: none; transform: none; }
+}
+
+/* ---------- Inline-style utilities (CSP: no style attributes) ---------- */
+.qg-text-cyan { color: #00f5ff; }
+.qg-text-cyan-var { color: var(--qg-cyan); }
+.qg-text-white { color: #fff; }
+.qg-text-orange { color: #f1a208; }
+.qg-text-green { color: #06a77d; }
+.qg-text-muted { color: #9db4d0; }
+.qg-fs-09 { font-size: 0.9rem; }
+.qg-fs-092 { font-size: 0.92rem; }
+.qg-fs-095 { font-size: 0.95rem; }
+.qg-maxw-640 { max-width: 640px; }
+.qg-maxw-720 { max-width: 720px; }
+.qg-maxw-720-center { max-width: 720px; margin: 0 auto; }
+.qg-maxw-760-center { max-width: 760px; margin: 0 auto; }
+.qg-maxw-780 { max-width: 780px; }
+.qg-maxw-800 { max-width: 800px; }
+.qg-flex-fill { flex: 1 1 0; min-width: 0; }
+.qg-list-demo { padding-left: 1.2rem; }
+.qg-media-frame { background: radial-gradient(circle at center, #0f1d2e 0%, #080f18 100%); border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 245, 255, 0.2); }
+.qg-demo-notice-pad { padding: 0.6rem 1rem; }
+.qg-no-shrink { flex-shrink: 0; }
+.qg-ai-report { background: rgba(3,21,32,0.7); border: 1px solid rgba(0,245,255,0.25); border-left: 4px solid #00f5ff; border-radius: 10px; padding: 1rem; }
+.qg-overflow-hidden { overflow: hidden; }
+.qg-link-cyan { color: #00f5ff; text-decoration: underline; }
+.qg-img-sm { max-width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid rgba(0, 245, 255, 0.2); }
+.qg-video-embed { max-height: 450px; object-fit: contain; width: 100%; background: #1a1a1a; }
