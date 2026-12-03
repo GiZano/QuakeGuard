@@ -52,12 +52,12 @@
     <meta http-equiv="Content-Security-Policy"
  content="
  default-src 'self';
- script-src 'self' https://www.googletagmanager.com ;
- style-src 'self' 'unsafe-inline' ;
- font-src 'self' ;
- img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com;
+ script-src 'self' https://www.googletagmanager.com;
+ style-src 'self';
+ font-src 'self';
+ img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com;
  frame-src 'self' https://www.youtube-nocookie.com;
- connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'">
+ connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://region1.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://giovanni-zanotti.is-a.dev/projects/quakeguard">
@@ -88,7 +88,7 @@
     <link rel="stylesheet" href="../Style/bootstrap.min.css">
     <link rel="stylesheet" href="../Style/font-awesome/css/all.min.css">
 
-    <link rel="stylesheet" href="../Style/quakeguard.css?v=2.1.2">
+    <link rel="stylesheet" href="../Style/quakeguard.css?v=2.1.3">
 </head>
 
 <body>
@@ -145,9 +145,9 @@
                     <p class="qg-lead mb-4" data-i18n="hero_lead">
                         A full-stack IoT architecture for real-time detection, analysis and reporting of seismic events.
                         Everyday household appliances — washing machines, TVs, refrigerators — become a distributed
-                        earthquake early-warning network that alerts you <strong style="color:#fff">before the shaking
+                        earthquake early-warning network that alerts you <strong class="qg-text-white">before the shaking
                             arrives</strong>.
-                        <strong style="color:#fff">v2.1.0 Grafana Observability & System Telemetry</strong> — End-to-End Latency tracking, ESP32 memory/radio health metrics, and true Local Mosquitto resilience without relying on cloud brokers.
+                        <strong class="qg-text-white">v2.1.0 Grafana Observability & System Telemetry</strong> — End-to-End Latency tracking, ESP32 memory/radio health metrics, and true Local Mosquitto resilience without relying on cloud brokers.
                     </p>
                     <div class="d-flex flex-wrap gap-2 mb-4">
                         <a href="#demo" class="btn btn-qg"><i class="fas fa-bolt me-2"></i><span
@@ -175,7 +175,7 @@
                             <i class="fab fa-github text-info me-1"></i> CI Workflows
                         </a>
                         <a href="https://sonarcloud.io/summary/overall?id=GiZano_QuakeGuard" target="_blank" rel="noopener noreferrer"
-                            class="badge rounded-pill bg-dark text-white border border-info text-decoration-none py-2 px-3 small fw-semibold" aria-label="View SonarCloud Dashboard">
+                            class="badge rounded-pill bg-dark text-white border border-info text-decoration-none py-2 px-3 small fw-semibold" aria-label="SonarCloud Quality Gate — view dashboard">
                             <i class="fas fa-shield-alt text-info me-1"></i> SonarCloud Quality Gate
                         </a>
                     </div>
@@ -201,16 +201,15 @@
                         <h2 class="qg-title" data-i18n="mission_title">Detection for everyone</h2>
                         <div class="accent-bar mx-auto"></div>
                         <p class="qg-lead mb-4" data-i18n="mission_lead">
-                            We want to make earthquake detection available <strong style="color:#fff">all around the
+                            We want to make earthquake detection available <strong class="qg-text-white">all around the
                                 world</strong>, with
-                            <strong style="color:#fff">zero cost</strong> for the people and <strong
-                                style="color:#fff">low cost</strong> for the enterprises.
+                            <strong class="qg-text-white">zero cost</strong> for the people and <strong class="qg-text-white">low cost</strong> for the enterprises.
                             By embedding miniature IoT sensors inside the objects we already live with, we can grant
                             P-wave detection
                             <em>without anyone even knowing</em> — and give people time to evacuate or reach a safe
                             location before it is too late.
                         </p>
-                        <div class="row g-3" style="max-width:760px;margin:0 auto;">
+                        <div class="row g-3 qg-maxw-760-center">
                             <div class="col-6 col-md-3">
                                 <div class="qg-card stat-chip">
                                     <div class="num">100 Hz</div>
@@ -248,17 +247,15 @@
                     <span class="qg-eyebrow" data-i18n="demo_eyebrow">Live Demo</span>
                     <h2 class="qg-title" data-i18n="demo_title">Trigger an earthquake</h2>
                     <div class="accent-bar mx-auto"></div>
-                    <p class="qg-lead" data-i18n="demo_sub" style="max-width:720px;margin:0 auto;">
-                        A faithful, client-only echo of the backend's <code
-                            style="color:#00f5ff">POST /demo/trigger-earthquake</code> flow:
+                    <p class="qg-lead qg-maxw-720-center" data-i18n="demo_sub">
+                        A faithful, client-only echo of the backend's <code class="qg-text-cyan">POST /demo/trigger-earthquake</code> flow:
                         pick one of the 8 geographic zones, set a magnitude ≥ 4.5 and watch the pipeline run from edge
                         to mobile alert + AI report.
                     </p>
-                    <div class="mx-auto mt-3" style="max-width:720px;">
-                        <div class="demo-panel d-flex align-items-center gap-3" style="padding:0.6rem 1rem;">
-                            <i class="fas fa-flask-vial" style="color:#00f5ff;flex-shrink:0;"></i>
-                            <span class="text-white" style="font-size:0.9rem;" data-i18n="demo_notice">This is a <strong
-                                    style="color:#fff">client-side simulation</strong> — everything runs in your
+                    <div class="mx-auto mt-3 qg-maxw-720">
+                        <div class="demo-panel d-flex align-items-center gap-3 qg-demo-notice-pad">
+                            <i class="fas fa-flask-vial qg-text-cyan qg-no-shrink"></i>
+                            <span class="text-white qg-fs-09" data-i18n="demo_notice">This is a <strong class="qg-text-white">client-side simulation</strong> — everything runs in your
                                 browser, no real request is sent. Try it below.</span>
                         </div>
                     </div>
@@ -296,31 +293,29 @@
 
                     <div class="col-lg-7">
                         <div class="demo-panel h-100">
-                            <h5 class="text-white mb-3"><i class="fas fa-terminal me-2" style="color:#00f5ff"></i><span
+                            <h5 class="text-white mb-3"><i class="fas fa-terminal me-2 qg-text-cyan"></i><span
                                     data-i18n="demo_console_heading">Ingestion → Alert pipeline</span></h5>
                             <div class="demo-console mb-4" id="demo-console" aria-live="polite">
                                 <div class="demo-line"><span class="t">Demo</span><span
                                         data-i18n="demo_console_ready">Ready — select a zone and trigger an earthquake
                                         to watch the pipeline.</span></div>
                             </div>
-                            <h5 class="text-white mb-3"><i class="fas fa-history me-2" style="color:#f1a208"></i><span
+                            <h5 class="text-white mb-3"><i class="fas fa-history me-2 qg-text-orange"></i><span
                                     data-i18n="demo_feed_heading">Recent critical events (last 10)</span></h5>
                             <div class="list-group feed" id="demo-feed" aria-live="polite"></div>
-                            <h5 class="text-white mb-3 mt-4"><i class="fas fa-robot me-2"
-                                    style="color:#00f5ff"></i><span data-i18n="demo_ai_heading">AI Emergency
+                            <h5 class="text-white mb-3 mt-4"><i class="fas fa-robot me-2 qg-text-cyan"></i><span data-i18n="demo_ai_heading">AI Emergency
                                     Report</span> <span class="badge rounded-pill qg-tech-badge px-2 py-1 small">v1.2.1</span></h5>
-                            <div class="ai-report"
-                                style="background:rgba(3,21,32,0.7);border:1px solid rgba(0,245,255,0.25);border-left:4px solid #00f5ff;border-radius:10px;padding:1rem;"
+                            <div class="ai-report qg-ai-report"
                                 aria-live="polite">
-                                <div class="mb-2"><span class="t" style="color:#00f5ff">[AI]</span> <strong
-                                        id="ai-report-title" style="color:#fff">Magnitude 6.6 &middot; Eastern
+                                <div class="mb-2"><span class="t qg-text-cyan">[AI]</span> <strong class="qg-text-white"
+                                        id="ai-report-title">Magnitude 6.6 &middot; Eastern
                                         Sicily</strong></div>
-                                <p id="ai-report-body" class="mb-2 text-white" style="font-size:0.92rem;">
+                                <p id="ai-report-body" class="mb-2 text-white qg-fs-092">
                                     Moderate-strong event detected by 12 sensors in Sicily. Shaking intensity IV-V MMI;
                                     recommend staying away from windows and tall furniture, and monitoring aftershocks
                                     over the next 2 hours.</p>
-                                <p id="ai-report-footer" class="small mb-0" style="color:#9db4d0;">Generated on-premise
-                                    by <code style="color:#00f5ff">ai_report_worker.py</code> via Ollama — no telemetry
+                                <p id="ai-report-footer" class="small mb-0 qg-text-muted">Generated on-premise
+                                    by <code class="qg-text-cyan">ai_report_worker.py</code> via Ollama — no telemetry
                                     leaves your machine.</p>
                             </div>
                         </div>
@@ -352,23 +347,20 @@
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">3</span><strong
                                     data-i18n="pipe_3_t">Publish</strong><br><span data-i18n="pipe_3_d">MQTT publish to
-                                    <code style="color:#00f5ff">quakeguard/telemetry</code> on local Eclipse Mosquitto (port
+                                    <code class="qg-text-cyan">quakeguard/telemetry</code> on local Eclipse Mosquitto (port
                                     1883).</span></div>
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">4</span><strong
-                                    data-i18n="pipe_4_t">Verify</strong><br><span data-i18n="pipe_4_d">Bridge → <code
-                                        style="color:#00f5ff">POST /readings/</code>. API key, sensor status,
+                                    data-i18n="pipe_4_t">Verify</strong><br><span data-i18n="pipe_4_d">Bridge → <code class="qg-text-cyan">POST /readings/</code>. API key, sensor status,
                                     anti-replay (300 s) and signature are all validated.</span></div>
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">5</span><strong
                                     data-i18n="pipe_5_t">Queue</strong><br><span data-i18n="pipe_5_d">Rate limit (50
-                                    req/s per IP) passes → event appended to Redis Streams (<code
-                                        style="color:#00f5ff">readings:stream</code>); API replies <code
-                                        style="color:#00f5ff">202 Accepted</code> instantly.</span></div>
+                                    req/s per IP) passes → event appended to Redis Streams (<code class="qg-text-cyan">readings:stream</code>); API replies <code class="qg-text-cyan">202 Accepted</code> instantly.</span></div>
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">6</span><strong
                                     data-i18n="pipe_6_t">Process</strong><br><span data-i18n="pipe_6_d">Worker estimates
-                                    <code style="color:#00f5ff">M = log10(PGA / 1.6) + 3.0</code> (PGA normalized in cm/s² (Gal), uncalibrated preliminary heuristic from design notes, omits hypocentral distance attenuation); if M ≥ 4.5 an Alert is triggered.</span></div>
+                                    <code class="qg-text-cyan">M = log10(PGA / 1.6) + 3.0</code> (PGA normalized in cm/s² (Gal), uncalibrated preliminary heuristic from design notes, omits hypocentral distance attenuation); if M ≥ 4.5 an Alert is triggered.</span></div>
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">7</span><strong data-i18n="pipe_7_t">Persist &amp;
                                     dedup</strong><br><span data-i18n="pipe_7_d">Atomically saved to TimescaleDB
@@ -379,10 +371,8 @@
                                     data-i18n="pipe_8_t">Alert</strong><br><span data-i18n="pipe_8_d">WebSocket broadcast → mobile SOS haptic vibration + push notification (design target: design target: sub-second network dispatch &lt;100ms; preceded by ~2.76s median algorithmic sample accumulation from P-wave onset in SIL benchmarks).</span></div>
                             <div class="pipe-arrow"><i class="fas fa-chevron-down"></i></div>
                             <div class="pipe-step"><span class="n">9</span><strong data-i18n="pipe_9_t">AI
-                                    Report</strong><br><span data-i18n="pipe_9_d"><code
-                                        style="color:#00f5ff">ai_report_queue</code> in Redis → worker → Ollama
-                                    generates the emergency report on-premise; persisted and pushed on the <code
-                                        style="color:#00f5ff">ai_reports</code> WebSocket channel.</span></div>
+                                    Report</strong><br><span data-i18n="pipe_9_d"><code class="qg-text-cyan">ai_report_queue</code> in Redis → worker → Ollama
+                                    generates the emergency report on-premise; persisted and pushed on the <code class="qg-text-cyan">ai_reports</code> WebSocket channel.</span></div>
                         </div>
                     </div>
                 </div>
@@ -418,8 +408,7 @@
                             <h3 data-i18n="arch_redis">Redis Streams + Pub/Sub</h3>
                             <p data-i18n="arch_redis_p">Decouples ingestion from processing (producer-consumer). Redis
                                 Streams offloading, per-area dedup locks, a Dead Letter Queue on failure — plus a
-                                dedicated <code style="color:#00f5ff">ai_report_queue</code> for the <code
-                                    style="color:#00f5ff">ai_report_worker.py</code>, decoupled from the alert engine.
+                                dedicated <code class="qg-text-cyan">ai_report_queue</code> for the <code class="qg-text-cyan">ai_report_worker.py</code>, decoupled from the alert engine.
                             </p>
                             <span class="qg-tag">Streams</span><span class="qg-tag">DLQ</span><span
                                 class="qg-tag">Outbox</span>
@@ -443,7 +432,7 @@
                             <h3 data-i18n="arch_pg">PostgreSQL + TimescaleDB + PostGIS</h3>
                             <p data-i18n="arch_pg_p">Time-series + spatial persistence. Sensor data lands in a
                                 TimescaleDB hypertable; zones resolve through a geohash fast-path Redis index, with
-                                PostGIS <code style="color:#00f5ff">ST_Contains</code> as the authoritative fallback.
+                                PostGIS <code class="qg-text-cyan">ST_Contains</code> as the authoritative fallback.
                             </p>
                             <span class="qg-tag">TimescaleDB</span><span class="qg-tag">Geohash</span><span
                                 class="qg-tag">ST_Contains</span>
@@ -455,9 +444,8 @@
                             <div class="icon"><i class="fas fa-mobile-alt"></i></div>
                             <h3 data-i18n="arch_app">React Native App</h3>
                             <p data-i18n="arch_app_p">Three-tab app (Monitor, Sensor Map, Settings). Per-zone live
-                                seismograph with a horizontal zone strip, GPS "Detect my zone" via <code
-                                    style="color:#00f5ff">GET /zones/locate</code>, WebSocket alerts with SOS haptics
-                                &amp; push, siren audio (<code style="color:#00f5ff">expo-audio</code>), MIC/RESEARCH
+                                seismograph with a horizontal zone strip, GPS "Detect my zone" via <code class="qg-text-cyan">GET /zones/locate</code>, WebSocket alerts with SOS haptics
+                                &amp; push, siren audio (<code class="qg-text-cyan">expo-audio</code>), MIC/RESEARCH
                                 dual theme, offline mode, OTA in-app updater, last-10 alert history and AI report cards.</p>
                             <span class="qg-tag">Expo</span><span class="qg-tag">Zustand</span><span
                                 class="qg-tag">TanStack Query</span>
@@ -468,19 +456,19 @@
 
                 <div class="row mt-5">
                     <div class="col-12">
-                        <div class="qg-card d-flex flex-column flex-md-row align-items-center gap-4" style="overflow:hidden;">
-                            <div style="flex: 1 1 0; min-width: 0;">
+                        <div class="qg-card d-flex flex-column flex-md-row align-items-center gap-4 qg-overflow-hidden">
+                            <div class="qg-flex-fill">
                                 <h3 data-i18n="arch_hardware">Proprietary Hardware (v2.0.0)</h3>
                                 <p data-i18n="arch_hardware_p">The QuakeGuard v2.0.0 milestone introduces a custom
                                     Printed Circuit Board (PCB) designed in KiCad. It houses the ESP32-C3 SuperMini, the
                                     ADXL345 accelerometer (powered accurately at 3.3V), and a J4 header for the optional
-                                    u-blox GNSS module for precise spatial-temporal synchronization. For a complete list of components, refer to the <a href="https://github.com/GiZano/QuakeGuard/wiki/Bill-of-Materials" target="_blank" style="color: #00f5ff; text-decoration: underline;">Bill of Materials (BOM)</a>.</p>
+                                    u-blox GNSS module for precise spatial-temporal synchronization. For a complete list of components, refer to the <a class="qg-link-cyan" href="https://github.com/GiZano/QuakeGuard/wiki/Bill-of-Materials" target="_blank">Bill of Materials (BOM)</a>.</p>
                                 <span class="qg-tag">KiCad</span><span class="qg-tag">PCB</span><span
                                     class="qg-tag">GNSS</span>
                             </div>
-                            <div style="flex: 1 1 0; min-width: 0;">
+                            <div class="qg-flex-fill">
                                 <img src="../assets/quakeguard/pcb_assembled.jpg" alt="QuakeGuard PCB"
-                                    class="img-fluid" style="max-width:100%; height:auto; display:block; border-radius: 8px; border: 1px solid rgba(0, 245, 255, 0.2);">
+                                    class="img-fluid qg-img-sm">
                             </div>
                         </div>
                     </div>
@@ -514,15 +502,15 @@
                         <p class="qg-lead mb-3" data-i18n="res_lead1">
                             Earthquakes don&rsquo;t knock on one door. When dense clusters of sensors (validated up to 150 concurrent simulated nodes in load tests) detect
                             the same event
-                            at once, the backend is hit by a <strong style="color:#fff">massive, synchronous traffic
+                            at once, the backend is hit by a <strong class="qg-text-white">massive, synchronous traffic
                                 spike</strong>.
                         </p>
                         <p class="qg-lead" data-i18n="res_lead2">
                             QuakeGuard is engineered for exactly that moment: ingestion is decoupled from processing,
                             requests return
-                            <code style="color:#00f5ff">202 Accepted</code> in milliseconds, connection pooling absorbs
+                            <code class="qg-text-cyan">202 Accepted</code> in milliseconds, connection pooling absorbs
                             the load, and a
-                            per-area Redis cooldown guarantees the network fires <strong style="color:#fff">one clean
+                            per-area Redis cooldown guarantees the network fires <strong class="qg-text-white">one clean
                                 alert</strong> — not a storm of duplicates.
                         </p>
                     </div>
@@ -569,7 +557,7 @@
                     <span class="qg-eyebrow" data-i18n="sec_eyebrow">Zero-Trust Edge</span>
                     <h2 class="qg-title" data-i18n="sec_title">Cryptographic Security</h2>
                     <div class="accent-bar mx-auto"></div>
-                    <p class="qg-lead" data-i18n="sec_lead" style="max-width:720px;margin:0 auto;">
+                    <p class="qg-lead qg-maxw-720-center" data-i18n="sec_lead">
                         Data integrity is paramount in an emergency system. Every telemetry packet is
                         <span class="zero">cryptographically secured end-to-end</span> against spoofing, replay and
                         tampering.
@@ -617,8 +605,7 @@
                                 keypair (mbedTLS).
                                 The private key is sealed in Non-Volatile Storage and <strong>never leaves the
                                     device</strong>; the public key becomes the
-                                unforgeable identity used during the automated <code
-                                    style="color:#00f5ff">/devices/register</code> provisioning handshake.
+                                unforgeable identity used during the automated <code class="qg-text-cyan">/devices/register</code> provisioning handshake.
                             </p>
                             <div class="row g-2">
                                 <div class="col-6"><span class="badge text-bg-success w-100 text-start"><i
@@ -651,13 +638,11 @@
                     <span class="qg-eyebrow" data-i18n="zones_eyebrow">Spatial intelligence</span>
                     <h2 class="qg-title" data-i18n="zones_title">Geographic Zones</h2>
                     <div class="accent-bar mx-auto"></div>
-                    <p class="qg-lead" data-i18n="zones_lead" style="max-width:720px;margin:0 auto;">
+                    <p class="qg-lead qg-maxw-720-center" data-i18n="zones_lead">
                         8 global macro-regions are pre-seeded. Zone resolution uses a geohash Redis fast path, with
                         PostGIS
-                        <strong style="color:#fff">ST_Contains</strong> as the authoritative fallback — plus an <strong
-                            style="color:#fff">Unknown Region</strong>
-                        fallback for unmapped coordinates. The mobile app can detect your zone with one tap via <code
-                            style="color:#00f5ff">GET /zones/locate</code>.
+                        <strong class="qg-text-white">ST_Contains</strong> as the authoritative fallback — plus an <strong class="qg-text-white">Unknown Region</strong>
+                        fallback for unmapped coordinates. The mobile app can detect your zone with one tap via <code class="qg-text-cyan">GET /zones/locate</code>.
                     </p>
                 </div>
                 <div class="zone-list">
@@ -700,7 +685,7 @@
                         </div>
                         <div class="row g-4">
                             <div class="col-md-6">
-                                <h3 class="text-center mb-4" style="color:#fff;" data-i18n="roadmap_dev">Development
+                                <h3 class="text-center mb-4 qg-text-white" data-i18n="roadmap_dev">Development
                                 </h3>
                                 <div class="road">
                                     <div class="road-item done"><span class="ver" data-i18n="road_1_label">v1.0 ·
@@ -722,8 +707,7 @@
                                             Released</span>
                                         <p data-i18n="road_12"><strong>Geo-Zoning &amp; Cooldown Fragmentation
                                                 (GNSS-ready)</strong> — geohash Redis fast-path zone resolution,
-                                            per-area cooldown locks, PostGIS <code
-                                                style="color:#00f5ff">ST_Contains</code> as source of truth.</p>
+                                            per-area cooldown locks, PostGIS <code class="qg-text-cyan">ST_Contains</code> as source of truth.</p>
                                     </div>
                                     <div class="road-item done"><span class="ver" data-i18n="road_122_label">v1.2.2 ·
                                             Released</span>
@@ -751,7 +735,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6">
-                                <h3 class="text-center mb-4" style="color:#fff;" data-i18n="roadmap_res">Research</h3>
+                                <h3 class="text-center mb-4 qg-text-white" data-i18n="roadmap_res">Research</h3>
                                 <div class="road">
                                     <div class="road-item done"><span class="ver" data-i18n="r1_label">R1 · Done</span>
                                         <p data-i18n="r1"><strong>SIL STA/LTA cross-validation</strong> — pure C++ core,
@@ -787,21 +771,21 @@
                 <div class="row mb-4">
                     <div class="col-12">
                         <div class="qg-card text-center">
-                            <h3><i class="fas fa-chart-line me-2" style="color:#f1a208"></i><span data-i18n="health_grafana_title">Mission Control Dashboard</span></h3>
-                            <p data-i18n="health_grafana_p" class="qg-lead mx-auto" style="max-width:800px; font-size:0.95rem;">
+                            <h3><i class="fas fa-chart-line me-2 qg-text-orange"></i><span data-i18n="health_grafana_title">Mission Control Dashboard</span></h3>
+                            <p data-i18n="health_grafana_p" class="qg-lead mx-auto qg-maxw-800 qg-fs-095">
                                 Automated Grafana provisioning provides complete network observability. The dashboard features real-time aggregated seismographs, IoT telemetry (RSSI, active nodes, free heap), backend latency metrics.
                             </p>
-                            <img src="../assets/quakeguard/grafana_dashboard.png" alt="Grafana Provisioning Dashboard" class="img-fluid rounded border border-secondary mt-3 shadow-lg" style="max-height: 450px; object-fit: contain; width: 100%; background: #1a1a1a;">
+                            <img src="../assets/quakeguard/grafana_dashboard.png" alt="Grafana Provisioning Dashboard" class="img-fluid rounded border border-secondary mt-3 shadow-lg qg-video-embed">
                         </div>
                     </div>
                 </div>
                 <div class="row g-4">
                     <div class="col-md-4">
                         <div class="qg-card">
-                            <h3><i class="fas fa-rocket me-2" style="color:#00f5ff"></i><span
+                            <h3><i class="fas fa-rocket me-2 qg-text-cyan"></i><span
                                     data-i18n="health_cd_title">CI/CD</span></h3>
                             <p class="mb-2" data-i18n="health_cd_p">Five automated pipelines gate every change:</p>
-                            <ul class="qg-lead" style="font-size:0.95rem;padding-left:1.2rem;">
+                            <ul class="qg-lead qg-fs-095 qg-list-demo">
                                 <li><code>backend-ci</code> — Bandit, Safety, stress test</li>
                                 <li><code>frontend-ci</code> — ESLint, npm audit</li>
                                 <li><code>iot-ci</code> — PlatformIO compilation</li>
@@ -813,11 +797,11 @@
                     </div>
                     <div class="col-md-4">
                         <div class="qg-card d-flex flex-column">
-                            <h3><i class="fas fa-biohazard me-2" style="color:#f1a208"></i><span
+                            <h3><i class="fas fa-biohazard me-2 qg-text-orange"></i><span
                                     data-i18n="health_stress_title">Stress test</span></h3>
                             <p data-i18n="health_stress_p">Validates the full ingestion → Redis → worker → PostGIS →
                                 WebSocket pipeline against a simulated massive seismic event.</p>
-                            <ul class="qg-lead" style="font-size:0.95rem;padding-left:1.2rem;">
+                            <ul class="qg-lead qg-fs-095 qg-list-demo">
                                 <li>🔥 150 concurrent simulated sensors — rate limiter</li>
                                 <li>⚡ Dual-rate: 100 Hz local DSP sampling vs 1 Hz cloud MQTT telemetry</li>
                                 <li>⚔️ Bad signature (401) + replay attack (403) rejection</li>
@@ -833,12 +817,12 @@
                     </div>
                     <div class="col-md-4">
                         <div class="qg-card d-flex flex-column">
-                            <h3><i class="fas fa-book-open me-2" style="color:#06a77d"></i><span
+                            <h3><i class="fas fa-book-open me-2 qg-text-green"></i><span
                                     data-i18n="health_docs_title">Deep documentation</span></h3>
                             <p data-i18n="health_docs_p">A Typst-compiled whitepaper walks through architecture,
                                 hardware, security, the broker, backend, mobile and deployment.</p>
-                            <p class="qg-lead" data-i18n="health_docs_os" style="font-size:0.95rem;">Open source under
-                                <strong style="color:#fff">AGPL-3.0</strong>, with a DOI, contributing guide and
+                            <p class="qg-lead qg-fs-095" data-i18n="health_docs_os">Open source under
+                                <strong class="qg-text-white">AGPL-3.0</strong>, with a DOI, contributing guide and
                                 security policy.</p>
                             <div class="mt-auto pt-3 d-flex flex-wrap gap-2">
                                 <a class="btn btn-qg btn-sm" href="../assets/quakeguard/quakeguard-whitepaper.pdf"
@@ -862,7 +846,7 @@
                     <span class="qg-eyebrow" data-i18n="mentors_eyebrow">Milestones &amp; Recognition</span>
                     <h2 class="qg-title" data-i18n="mentors_title">Awards &amp; Mentorship</h2>
                     <div class="accent-bar mx-auto"></div>
-                    <p class="qg-lead mx-auto" data-i18n="mentors_intro" style="max-width:780px;">
+                    <p class="qg-lead mx-auto qg-maxw-780" data-i18n="mentors_intro">
                         QuakeGuard's architecture and full-stack engineering have been recognized in competitive engineering contests and guided by academic research mentors &mdash; developed in collaboration with <a href="https://riccardo0731.github.io" target="_blank" rel="noopener noreferrer">riccardo0731</a>.
                     </p>
                 </div>
@@ -877,7 +861,7 @@
                             </div>
                             <h3 class="mb-1"><span data-i18n="award_marilli_title">GF Marilli Competition</span></h3>
                             <p class="text-white-50 small mb-3" data-i18n="award_marilli_sub">HackersGen Event &mdash; 5th Year Category</p>
-                            <p class="qg-lead mb-4" style="font-size:0.95rem;" data-i18n="award_marilli_desc">
+                            <p class="qg-lead mb-4 qg-fs-095" data-i18n="award_marilli_desc">
                                 Awarded 1st place in the 5th-year category of the Gianfranco Marilli competition, recognizing QuakeGuard for innovation in distributed edge IoT architectures, real-time seismic sensing, and full-stack engineering.
                             </p>
                             <div class="mt-auto pt-2">
@@ -895,8 +879,8 @@
                             </div>
                             <h3 class="mb-1"><span data-i18n="award_projectday_title">Institute Project Day</span></h3>
                             <p class="text-white-50 small mb-3" data-i18n="award_projectday_sub">I.S. Archimede &mdash; Industrial Jury Award</p>
-                            <p class="qg-lead mb-4" style="font-size:0.95rem;" data-i18n="award_projectday_desc">
-                                Awarded best technical project out of ~20 prototypes across four engineering disciplines (Computer Science, Automation, Mechanics, Chemistry). The full-stack architecture was evaluated and awarded by an industrial jury featuring representatives from <strong style="color:#fff">Siemens, ABB, SORINT.lab, SAME, Ferrero, and Confindustria</strong>.
+                            <p class="qg-lead mb-4 qg-fs-095" data-i18n="award_projectday_desc">
+                                Awarded best technical project out of ~20 prototypes across four engineering disciplines (Computer Science, Automation, Mechanics, Chemistry). The full-stack architecture was evaluated and awarded by an industrial jury featuring representatives from <strong class="qg-text-white">Siemens, ABB, SORINT.lab, SAME, Ferrero, and Confindustria</strong>.
                             </p>
                             <div class="mt-auto pt-2">
                                 <a href="https://www.isarchimede.edu.it/" target="_blank" rel="noopener noreferrer" class="btn btn-qg-ghost btn-sm align-self-start">
@@ -911,12 +895,12 @@
                 <div class="row align-items-center g-4">
                     <div class="col-lg-8">
                         <div class="qg-card h-100 d-flex flex-column justify-content-center">
-                            <h3 class="mb-3"><i class="fas fa-graduation-cap me-2" style="color:var(--qg-cyan);"></i><span data-i18n="mentors_academic_title">Academic Origin & Scientific Consultation</span></h3>
-                            <p class="qg-lead mb-3" style="font-size:0.95rem;" data-i18n="mentors_academic_p1">
-                                The system's conceptualization originated during the 2025 <strong style="color:#fff">CQIIA-MatNet Summer School</strong> (Università di Bergamo).
+                            <h3 class="mb-3"><i class="fas fa-graduation-cap me-2 qg-text-cyan-var"></i><span data-i18n="mentors_academic_title">Academic Origin & Scientific Consultation</span></h3>
+                            <p class="qg-lead mb-3 qg-fs-095" data-i18n="mentors_academic_p1">
+                                The system's conceptualization originated during the 2025 <strong class="qg-text-white">CQIIA-MatNet Summer School</strong> (Università di Bergamo).
                             </p>
-                            <p class="qg-lead mb-0" style="font-size:0.95rem;" data-i18n="mentors_academic_p2">
-                                We were honored to consult with <strong style="color:#fff">Francesco Finazzi</strong> &mdash; UniBG professor and founder of <em>Earthquake Network</em>, the largest community seismic network in the world. The distributed network logic and spatial deployment strategy were refined following technical discussions with him.
+                            <p class="qg-lead mb-0 qg-fs-095" data-i18n="mentors_academic_p2">
+                                We were honored to consult with <strong class="qg-text-white">Francesco Finazzi</strong> &mdash; UniBG professor and founder of <em>Earthquake Network</em>, the largest community seismic network in the world. The distributed network logic and spatial deployment strategy were refined following technical discussions with him.
                             </p>
                         </div>
                     </div>
@@ -943,13 +927,13 @@
                     <span class="qg-eyebrow" data-i18n="exp_eyebrow">See it in action</span>
                     <h2 class="qg-title" data-i18n="exp_title">The experience</h2>
                     <div class="accent-bar mx-auto"></div>
-                    <p class="qg-lead" data-i18n="exp_note" style="max-width:720px;margin:0 auto;">Watch the demo with
+                    <p class="qg-lead qg-maxw-720-center" data-i18n="exp_note">Watch the demo with
                         captions available in English and Italian.</p>
                 </div>
                 <div class="row g-4">
                     <div class="col-lg-6">
                         <h4 class="text-center mb-3 text-white fw-semibold" data-i18n="exp_trailer_title">Trailer</h4>
-                        <div class="ratio ratio-16x9" style="background: radial-gradient(circle at center, #0f1d2e 0%, #080f18 100%); border-radius:16px; overflow:hidden; border:1px solid rgba(0, 245, 255, 0.2);">
+                        <div class="ratio ratio-16x9 qg-media-frame">
                             <div class="d-flex flex-column align-items-center justify-content-center h-100 w-100 p-4 text-center">
                                 <i class="fab fa-youtube text-danger fa-4x mb-3"></i>
                                 <p class="small text-white-50 mb-3 px-3">
@@ -969,7 +953,7 @@
                     </div>
                     <div class="col-lg-6">
                         <h4 class="text-center mb-3 text-white fw-semibold" data-i18n="exp_explanation_title">Explanation</h4>
-                        <div class="ratio ratio-16x9" style="background: radial-gradient(circle at center, #0f1d2e 0%, #080f18 100%); border-radius:16px; overflow:hidden; border:1px solid rgba(0, 245, 255, 0.2);">
+                        <div class="ratio ratio-16x9 qg-media-frame">
                             <div class="d-flex flex-column align-items-center justify-content-center h-100 w-100 p-4 text-center">
                                 <i class="fab fa-youtube text-danger fa-4x mb-3"></i>
                                 <p class="small text-white-50 mb-3 px-3">
@@ -997,7 +981,7 @@
                 <span class="qg-eyebrow" data-i18n="contact_eyebrow">Get in touch</span>
                 <h2 class="qg-title" data-i18n="contact_title">Contribute or collaborate</h2>
                 <div class="accent-bar mx-auto"></div>
-                <p class="qg-lead mx-auto" data-i18n="contact_p" style="max-width:640px;">
+                <p class="qg-lead mx-auto qg-maxw-640" data-i18n="contact_p">
                     QuakeGuard is open source and community-driven. Ideas, issues and pull requests are always
                     welcome&nbsp;—&nbsp;
                     pull in, and let&rsquo;s build a safer world together.
@@ -1132,7 +1116,7 @@
     <script src="../Script/nav.js?v=2.0.1" defer></script>
     <script src="../Script/i18n/quakeguard.js?v=2.1.2" defer></script>
     <script src="../Script/i18n.js?v=2.0.1" defer></script>
-    <script src="../Script/quakeguard-demo.js?v=2.0.1" defer></script>
+    <script src="../Script/quakeguard-demo.js?v=2.0.2" defer></script>
 </body>
 
 </html>

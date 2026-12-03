@@ -8,9 +8,6 @@ on:
       - '.github/workflows/frontend-ci.yml'
   pull_request:
     branches: [ "main" ]
-    paths:
-      - 'mobile/**'
-      - '.github/workflows/frontend-ci.yml'
 
 jobs:
   frontend-ci:
