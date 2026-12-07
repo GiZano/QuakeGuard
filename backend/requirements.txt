@@ -768,9 +768,9 @@ frozenlist==1.8.0 \
     #   -r backend/requirements.txt
     #   aiohttp
     #   aiosignal
-geoalchemy2==0.19.0 \
-    --hash=sha256:878a5859e23ae632fe20ea35412cda40f50c94fa69c9242587574941e4d4ec32 \
-    --hash=sha256:c88be59cdb90af9d74278bdd33a5f58acb23859f0f1380726593eed0f343f4a8
+geoalchemy2==0.21.0 \
+    --hash=sha256:be189cf948a5987fa1d2ac8c8729330194f1c9c92efdbfb07a3df32854841b34 \
+    --hash=sha256:f6e458b7b6af6194d698a5bd4a45550b8f851bf3e4326b0d61b2a7b83ec1c6a4
     # via -r backend/requirements.txt
 greenlet==3.4.0 \
     --hash=sha256:04403ac74fe295a361f650818de93be11b5038a78f49ccfb64d3b1be8fbf1267 \
